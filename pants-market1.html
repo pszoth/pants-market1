@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>패션 신호 × 시장 고점</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 32px 16px;
+            min-height: 100vh;
+        }
+ 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+ 
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+ 
+        .header p {
+            font-size: 20px;
+            color: #d1d5db;
+        }
+ 
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+ 
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+ 
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+ 
+        .card:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+ 
+        .card-blue:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+ 
+        .card-red:hover {
+            border-color: rgba(248, 113, 113, 0.5);
+        }
+ 
+        .svg-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+ 
+        svg {
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            border-radius: 8px;
+        }
+ 
+        .label {
+            text-align: center;
+        }
+ 
+        .label-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #ffffff;
+        }
+ 
+        .label-year {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+ 
+        .card-content {
+            margin-top: 24px;
+            space-y: 8px;
+        }
+ 
+        .card-content p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+ 
+        .signal {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+ 
+        .signal-up {
+            color: #60a5fa;
+        }
+ 
+        .signal-down {
+            color: #f87171;
+        }
+ 
+        .kospi-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 48px;
+        }
+ 
+        .kospi-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+ 
+        .kospi-container {
+            display: flex;
+            gap: 32px;
+            align-items: flex-end;
+        }
+ 
+        @media (max-width: 768px) {
+            .kospi-container {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+ 
+        .kospi-bar-wrapper {
+            flex: 1;
+        }
+ 
+        .kospi-bar {
+            height: 384px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, transparent 100%);
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+ 
+        .kospi-fill {
+            width: 100%;
+            background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 100%);
+            transition: height 0.1s ease-out;
+            animation: kospiGrow 8s ease-in-out infinite;
+        }
+ 
+        @keyframes kospiGrow {
+            0% { height: 80px; }
+            50% { height: 350px; }
+            100% { height: 80px; }
+        }
+ 
+        .kospi-label {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Courier New', monospace;
+        }
+ 
+        .kospi-text {
+            text-align: center;
+            color: #9ca3af;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+ 
+        .kospi-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+ 
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+ 
+        .info-box-title {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+ 
+        .info-box p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+ 
+        .timeline {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 48px;
+        }
+ 
+        .timeline h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 32px;
+        }
+ 
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+ 
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+ 
+        .timeline-year {
+            width: 96px;
+            font-family: 'Courier New', monospace;
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+ 
+        .timeline-pants {
+            flex: 1;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+ 
+        .timeline-kospi {
+            flex: 1;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+ 
+        .timeline-signal {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+ 
+        .signal-start {
+            background: rgba(96, 165, 250, 0.3);
+            color: #93c5fd;
+            border: 1px solid rgba(96, 165, 250, 0.5);
+        }
+ 
+        .signal-caution {
+            background: rgba(234, 179, 8, 0.3);
+            color: #fef08a;
+            border: 1px solid rgba(234, 179, 8, 0.5);
+        }
+ 
+        .signal-alert {
+            background: rgba(248, 113, 113, 0.3);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.5);
+        }
+ 
+        .conclusion {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(249, 115, 22, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+ 
+        .conclusion h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+ 
+        .conclusion p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+ 
+        .conclusion-highlight {
+            color: #fca5a5;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>패션 신호 × 시장 고점</h1>
+            <p>30년 데이터: 여성 바지 실루엣 변화 = 주가 고점 신호</p>
+        </div>
+ 
+        <!-- 비교 섹션 -->
+        <div class="comparison">
+            <!-- 배기진 -->
+            <div class="card card-blue">
+                <div class="svg-container">
+                    <svg width="200" height="300" viewBox="0 0 200 300">
+                        <!-- 허리 -->
+                        <line x1="70" y1="20" x2="130" y2="20" stroke="#60a5fa" stroke-width="3"/>
+                        <!-- 왼쪽 다리 - 허벅지 -->
+                        <line x1="70" y1="20" x2="50" y2="120" stroke="#60a5fa" stroke-width="4"/>
+                        <!-- 왼쪽 다리 - 종아리 -->
+                        <line x1="50" y1="120" x2="47" y2="280" stroke="#60a5fa" stroke-width="4"/>
+                        <!-- 오른쪽 다리 - 허벅지 -->
+                        <line x1="130" y1="20" x2="150" y2="120" stroke="#60a5fa" stroke-width="4"/>
+                        <!-- 오른쪽 다리 - 종아리 -->
+                        <line x1="150" y1="120" x2="153" y2="280" stroke="#60a5fa" stroke-width="4"/>
+                        <!-- 발목 -->
+                        <circle cx="47" cy="285" r="3" fill="#60a5fa"/>
+                        <circle cx="153" cy="285" r="3" fill="#60a5fa"/>
+                    </svg>
+                </div>
+                <div class="label">
+                    <div class="label-title">배기진 (Baggy)</div>
+                    <div class="label-year">2021-2025</div>
+                </div>
+                <div class="card-content">
+                    <p>✓ 통으로 넓음</p>
+                    <p>✓ 허벅지~종아리 동일 너비</p>
+                    <p>✓ 7년+ 장기 유행</p>
+                    <p class="signal signal-up">📈 시장 상승장 신호</p>
+                </div>
+            </div>
+ 
+            <!-- 부츠컷 -->
+            <div class="card card-red">
+                <div class="svg-container">
+                    <svg width="200" height="300" viewBox="0 0 200 300">
+                        <!-- 허리 -->
+                        <line x1="70" y1="20" x2="130" y2="20" stroke="#f87171" stroke-width="3"/>
+                        <!-- 왼쪽 다리 - 허벅지 -->
+                        <line x1="70" y1="20" x2="57.5" y2="120" stroke="#f87171" stroke-width="4"/>
+                        <!-- 왼쪽 다리 - 종아리 -->
+                        <line x1="57.5" y1="120" x2="30" y2="280" stroke="#f87171" stroke-width="4"/>
+                        <!-- 오른쪽 다리 - 허벅지 -->
+                        <line x1="130" y1="20" x2="142.5" y2="120" stroke="#f87171" stroke-width="4"/>
+                        <!-- 오른쪽 다리 - 종아리 -->
+                        <line x1="142.5" y1="120" x2="170" y2="280" stroke="#f87171" stroke-width="4"/>
+                        <!-- 발목 -->
+                        <circle cx="30" cy="285" r="3" fill="#f87171"/>
+                        <circle cx="170" cy="285" r="3" fill="#f87171"/>
+                    </svg>
+                </div>
+                <div class="label">
+                    <div class="label-title">부츠컷 (Bootcut)</div>
+                    <div class="label-year">2026 현재</div>
+                </div>
+                <div class="card-content">
+                    <p>✓ 허벅지 붓고</p>
+                    <p>✓ 종아리부터 급격히 좁혀짐</p>
+                    <p>✓ 마지막 불꽃 상승 중</p>
+                    <p class="signal signal-down">⚠️ 고점 근처 신호</p>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- KOSPI 섹션 -->
+        <div class="kospi-section">
+            <h2>코스피 실시간 시뮬레이션</h2>
+            <div class="kospi-container">
+                <div class="kospi-bar-wrapper">
+                    <div class="kospi-bar">
+                        <div class="kospi-fill"></div>
+                        <div class="kospi-label">6750.27 (고점)</div>
+                    </div>
+                    <div class="kospi-text">4월 30일 이후<br/>계속 갱신 중</div>
+                </div>
+                <div class="kospi-info">
+                    <div class="info-box">
+                        <div class="info-box-title">⚠️ 위험 신호</div>
+                        <p>• 고점 계속 갱신</p>
+                        <p>• 4일 연속 최고치</p>
+                        <p>• 코스닥은 하락 중</p>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-box-title">마지막 불꽃 패턴</div>
+                        <p>• 체력 소진 상태</p>
+                        <p>• 대형주만 쏠림</p>
+                        <p>• 조정 임박</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- 타임라인 -->
+        <div class="timeline">
+            <h2>패션 × 시장 연동도</h2>
+            <div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-pants">배기진 등장</div>
+                    <div class="timeline-kospi">저점 형성</div>
+                    <div class="timeline-signal signal-start">시작</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023-2024</div>
+                    <div class="timeline-pants">배기진 강세</div>
+                    <div class="timeline-kospi">강한 상승</div>
+                    <div class="timeline-signal signal-start">상승장</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-pants">배기진 절정</div>
+                    <div class="timeline-kospi">고공 행진</div>
+                    <div class="timeline-signal signal-caution">경계</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026.3월</div>
+                    <div class="timeline-pants">변화 시작?</div>
+                    <div class="timeline-kospi">미국-이란 전쟁</div>
+                    <div class="timeline-signal signal-caution">변곡점</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026.4월</div>
+                    <div class="timeline-pants">부츠컷 등장</div>
+                    <div class="timeline-kospi">6750 최고치</div>
+                    <div class="timeline-signal signal-caution">고점</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026.5월</div>
+                    <div class="timeline-pants">나팔바지 확산</div>
+                    <div class="timeline-kospi">4일 연속 갱신</div>
+                    <div class="timeline-signal signal-alert">⚠️ 주의</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- 결론 -->
+        <div class="conclusion">
+            <h3>주인님의 결론</h3>
+            <p>
+                "30년 현장 데이터가 말해준다: 여자들 바지가 넓은 상태가 지속되면 시장이 계속 상승한다. 
+                하지만 <span class="conclusion-highlight">최근 바지가 다시 좁혀지면서 나팔바지 형태로 변하고 있다는 건, 
+                고점이 가까우거나 이미 형성됐다는 신호</span>다. 
+                코스피 4월 30일 6750 최고치, 그 이후 4일 연속 갱신 중인데… 
+                마지막 불꽃일 가능성이 크다."
+            </p>
+        </div>
+    </div>
+</body>
+</html>
